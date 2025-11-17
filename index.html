@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lấy Key Xác Thực</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a73e8;
+            margin-top: 0;
+        }
+        #key-display {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #d93025;
+            background: #fdf3f2;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px dashed #d93025;
+            word-break: break-all;
+        }
+        p {
+            margin-top: 25px;
+            font-size: 0.9em;
+            color: #5f6368;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Key Xác Thực Của Bạn</h1>
+        <div id="key-display">Đang tải...</div>
+        <p>Hãy sao chép (copy) mã key ở trên và quay lại Telegram,
+            <br>dùng lệnh <code>/key [mã_key]</code> để kích hoạt.</p>
+    </div>
+
+    <script>
+        try {
+            // 1. Tạo một đối tượng để đọc các tham số từ URL
+            const params = new URLSearchParams(window.location.search);
+            
+            // 2. Lấy giá trị của tham số 'id' (từ ?id=...)
+            const key = params.get('id');
+            
+            // 3. Lấy phần tử HTML có id="key-display"
+            const keyDisplay = document.getElementById("key-display");
+
+            if (key) {
+                // 4. Nếu tìm thấy key, hiển thị nó ra màn hình
+                keyDisplay.innerText = key;
+            } else {
+                // 5. Nếu không tìm thấy, báo lỗi
+                keyDisplay.innerText = "LỖI: Không tìm thấy key trong URL!";
+            }
+        } catch (e) {
+            document.getElementById("key-display").innerText = "Lỗi JavaScript: " + e.message;
+        }
+    </script>
+
+</body>
+</html>
